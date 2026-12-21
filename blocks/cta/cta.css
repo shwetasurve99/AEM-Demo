@@ -1,0 +1,332 @@
+/* variant rules intentionally follow base rules; specificity order is by design */
+/* stylelint-disable no-descending-specificity */
+
+/* full-bleed band; the box variant re-constrains itself */
+.cta-container .cta-wrapper {
+  max-width: none;
+  padding: 0;
+}
+
+.cta {
+  padding: 64px 0;
+  background: var(--red);
+  color: #fff;
+}
+
+.cta .cta-inner {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.cta .cta-content {
+  min-width: 0;
+}
+
+.cta .cta-content > :first-child {
+  margin-top: 0;
+}
+
+.cta .eyebrow {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  opacity: 0.85;
+}
+
+.cta h2,
+.cta h3 {
+  max-width: 24ch;
+  margin: 0;
+  color: inherit;
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.cta .cta-content p:not(.eyebrow, .button-wrapper) {
+  margin: 8px 0 0;
+  color: rgb(255 255 255 / 85%);
+}
+
+.cta .cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cta .cta-actions p {
+  margin: 0;
+}
+
+.cta .cta-actions a:not(.button) {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* buttons on red */
+.cta:not(.dark, .box) a.button.primary {
+  border-color: #fff;
+  background: #fff;
+  color: var(--ink);
+}
+
+.cta:not(.dark, .box) a.button.primary:hover,
+.cta:not(.dark, .box) a.button.primary:focus-visible {
+  border-color: var(--sand);
+  background: var(--sand);
+  color: var(--ink);
+}
+
+.cta a.button.secondary {
+  border-color: rgb(255 255 255 / 55%);
+  background: transparent;
+  color: #fff;
+}
+
+.cta a.button.secondary:hover,
+.cta a.button.secondary:focus-visible {
+  border-color: #fff;
+  background: rgb(255 255 255 / 10%);
+  color: #fff;
+}
+
+.cta:not(.dark, .box) a.button.accent {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+@media (width > 960px) {
+  .cta .cta-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .cta .cta-actions {
+    flex: none;
+    justify-content: flex-end;
+  }
+}
+
+@media (width <= 640px) {
+  .cta .cta-content,
+  .cta .cta-actions {
+    width: 100%;
+  }
+
+  .cta .cta-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .cta .cta-actions a.button {
+    box-sizing: border-box;
+    width: 100%;
+  }
+}
+
+/* dark */
+.cta.dark {
+  background: var(--ink);
+}
+
+.cta.dark .eyebrow {
+  color: #ff8a9b;
+  opacity: 1;
+}
+
+.cta.dark .cta-content p:not(.eyebrow, .button-wrapper) {
+  color: rgb(255 255 255 / 78%);
+}
+
+/* zip: dealer search band (home) */
+.cta.zip h2,
+.cta.zip h3 {
+  max-width: none;
+  font-size: clamp(40px, 4.6vw, 60px);
+  line-height: 1;
+}
+
+.cta.zip .cta-content p:not(.eyebrow, .button-wrapper) {
+  margin-top: 10px;
+  font-size: 17px;
+  color: #f8d5db;
+}
+
+.cta.zip .cta-actions {
+  width: 100%;
+}
+
+.cta .cta-zip {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  margin: 0;
+}
+
+.cta .cta-zip-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cta .cta-zip input {
+  box-sizing: border-box;
+  flex: 1;
+  min-width: 0;
+  height: 60px;
+  margin: 0;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+}
+
+.cta .cta-zip input::placeholder {
+  color: #8a8f96;
+}
+
+.cta .cta-zip input:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+
+.cta .cta-zip-submit {
+  height: 60px;
+  margin: 0;
+  padding: 0 30px;
+  border: 0;
+  border-radius: 0;
+  background: var(--ink);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cta .cta-zip-submit:hover {
+  background: #000;
+}
+
+.cta .cta-zip-submit:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+@media (width > 640px) {
+  .cta .cta-zip {
+    flex-direction: row;
+    gap: 0;
+    width: min(480px, 100%);
+    background: #fff;
+  }
+}
+
+@media (width > 960px) {
+  .cta.zip .cta-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 48px;
+  }
+
+  .cta.zip .cta-actions {
+    width: auto;
+  }
+}
+
+/* box: rounded newsletter box */
+.cta.box {
+  box-sizing: border-box;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  background: transparent;
+}
+
+.cta.box .cta-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  max-width: none;
+  padding: 40px 24px;
+  border-radius: 18px;
+  background: var(--ink);
+  color: #fff;
+}
+
+.cta.box .eyebrow {
+  color: #ff8a9b;
+  opacity: 1;
+}
+
+.cta.box h2,
+.cta.box h3 {
+  max-width: none;
+  margin-bottom: 14px;
+  font-size: clamp(28px, 3vw, 40px);
+}
+
+.cta.box .cta-content p:not(.eyebrow, .button-wrapper) {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #b9bdc3;
+}
+
+.cta.box .cta-content p + p {
+  margin-top: 6px;
+}
+
+.cta.box .cta-content strong {
+  color: #fff;
+}
+
+.cta.box .cta-actions {
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+}
+
+.cta.box .cta-actions a.button {
+  box-sizing: border-box;
+  width: 100%;
+  white-space: normal;
+}
+
+.cta.box .cta-actions a:not(.button) {
+  color: #ff8a9b;
+}
+
+@media (width > 960px) {
+  .cta.box .cta-inner {
+    grid-template-columns: 1.2fr 1fr;
+    gap: 40px;
+    align-items: center;
+    padding: 56px;
+  }
+}

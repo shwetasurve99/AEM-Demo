@@ -1,0 +1,577 @@
+/* full-bleed: the locator spans the viewport, not the content column */
+.section.dealer-locator-container {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.section.dealer-locator-container > .dealer-locator-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dealer-locator {
+  display: grid;
+  grid-template-columns: 1fr;
+  border-bottom: 1px solid var(--line, #e6e4df);
+  color: var(--text, #1c1f23);
+}
+
+.dealer-locator [hidden] {
+  display: none !important;
+}
+
+.dealer-locator .dl-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- panel ---------- */
+.dealer-locator .dl-panel {
+  display: flex;
+  flex-direction: column;
+  background: var(--sand, #f4f2ee);
+}
+
+.dealer-locator .dl-search {
+  display: grid;
+  gap: 18px;
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--line, #e6e4df);
+  background: #fff;
+}
+
+.dealer-locator .dl-title > * {
+  margin: 0;
+}
+
+.dealer-locator .dl-title .dl-eyebrow {
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red, #c8102e);
+}
+
+.dealer-locator .dl-title h1,
+.dealer-locator .dl-title h2 {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.dealer-locator .dl-field label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text, #1c1f23);
+}
+
+.dealer-locator .dl-req {
+  color: var(--red, #c8102e);
+}
+
+.dealer-locator .dl-select,
+.dealer-locator .dl-input {
+  position: relative;
+}
+
+.dealer-locator .dl-select select,
+.dealer-locator .dl-input input {
+  width: 100%;
+  height: 50px;
+  margin: 0;
+  padding: 0 44px 0 14px;
+  border: 1.5px solid var(--line, #e6e4df);
+  border-radius: var(--r, 8px);
+  background: #fff;
+  color: var(--text, #1c1f23);
+  font: inherit;
+  font-size: 15px;
+  appearance: none;
+  transition: border-color 0.2s;
+}
+
+.dealer-locator .dl-select select {
+  cursor: pointer;
+}
+
+.dealer-locator .dl-input input::placeholder {
+  color: #9aa0a6;
+}
+
+.dealer-locator .dl-select select:focus,
+.dealer-locator .dl-input input:focus {
+  outline: 0;
+  border-color: var(--ink, #121417);
+}
+
+.dealer-locator .dl-select select:focus-visible,
+.dealer-locator .dl-input input:focus-visible {
+  box-shadow: 0 0 0 3px rgb(200 16 46 / 18%);
+}
+
+.dealer-locator .dl-select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 18px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--muted, #5f656c);
+  border-bottom: 2px solid var(--muted, #5f656c);
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+.dealer-locator .dl-clear {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted, #5f656c);
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.dealer-locator .dl-clear::before,
+.dealer-locator .dl-clear::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 1.8px;
+  background: currentcolor;
+}
+
+.dealer-locator .dl-clear::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.dealer-locator .dl-clear::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.dealer-locator .dl-clear:hover,
+.dealer-locator .dl-clear:focus-visible {
+  background: var(--sand, #f4f2ee);
+  color: var(--text, #1c1f23);
+}
+
+.dealer-locator .dl-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.dealer-locator .dl-actions .button {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  margin: 0;
+}
+
+.dealer-locator .dl-actions .icon img {
+  width: 18px;
+  height: 18px;
+}
+
+.dealer-locator .dl-search-btn .icon img {
+  filter: brightness(0) invert(1);
+}
+
+/* ---------- filters ---------- */
+.dealer-locator .dl-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid var(--line, #e6e4df);
+  background: #fff;
+}
+
+.dealer-locator .dl-dd {
+  position: relative;
+}
+
+.dealer-locator .dl-dd-btn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 9px 16px;
+  border: 1.5px solid var(--line, #e6e4df);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--text, #1c1f23);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dealer-locator .dl-dd-btn:hover,
+.dealer-locator .dl-dd.open .dl-dd-btn,
+.dealer-locator .dl-dd.active .dl-dd-btn {
+  border-color: var(--text, #1c1f23);
+}
+
+.dealer-locator .dl-chev {
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentcolor;
+  border-bottom: 2px solid currentcolor;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.2s;
+}
+
+.dealer-locator .dl-dd.open .dl-chev {
+  transform: translateY(2px) rotate(-135deg);
+}
+
+.dealer-locator .dl-dd-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 5;
+  min-width: 210px;
+  margin: 0;
+  padding: 6px;
+  border: 1px solid var(--line, #e6e4df);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: var(--shadow, 0 12px 32px rgb(0 0 0 / 12%));
+  list-style: none;
+}
+
+.dealer-locator .dl-dd-menu [role="option"] {
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.dealer-locator .dl-dd-menu [role="option"]:hover,
+.dealer-locator .dl-dd-menu [role="option"]:focus {
+  outline: 0;
+  background: var(--sand, #f4f2ee);
+}
+
+.dealer-locator .dl-dd-menu [aria-selected="true"] {
+  font-weight: 600;
+  color: var(--red, #c8102e);
+}
+
+/* ---------- results ---------- */
+.dealer-locator .dl-count {
+  margin: 0;
+  padding: 18px 20px 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted, #5f656c);
+}
+
+.dealer-locator .dl-results {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 8px 12px 20px;
+  list-style: none;
+}
+
+.dealer-locator .dl-res {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 12px;
+  padding: 18px;
+  border: 1.5px solid var(--line, #e6e4df);
+  border-radius: 12px;
+  background: #fff;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.dealer-locator .dl-res:hover {
+  box-shadow: var(--shadow, 0 12px 32px rgb(0 0 0 / 10%));
+}
+
+.dealer-locator .dl-res.on {
+  border-color: var(--red, #c8102e);
+  box-shadow: 0 8px 24px rgb(200 16 46 / 10%);
+}
+
+.dealer-locator .dl-res-pin {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.dealer-locator .dl-pin {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 50px;
+  padding-bottom: 10px;
+  background: var(--ink, #121417);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+  clip-path: path("M20 0C9 0 0 9 0 20c0 14 20 30 20 30s20-16 20-30C40 9 31 0 20 0z");
+}
+
+.dealer-locator .dl-res.on .dl-pin {
+  background: var(--red, #c8102e);
+}
+
+.dealer-locator .dl-tpin {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--red, #c8102e);
+}
+
+.dealer-locator .dl-tpin .icon img {
+  width: 22px;
+  height: 22px;
+  filter: brightness(0) invert(1);
+}
+
+.dealer-locator .dl-mi {
+  padding: 3px 8px;
+  border-radius: 99px;
+  background: var(--sand, #f4f2ee);
+  color: var(--muted, #5f656c);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dealer-locator .dl-res-body {
+  min-width: 0;
+}
+
+.dealer-locator .dl-res-body h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.dealer-locator .dl-res-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dealer-locator .dl-res-name:hover {
+  color: var(--red, #c8102e);
+}
+
+.dealer-locator .dl-res-type {
+  display: inline-flex;
+  margin: 8px 0 0;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--red-soft, #fbe8eb);
+  color: var(--red, #c8102e);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.dealer-locator .dl-res-addr {
+  margin: 10px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--muted, #5f656c);
+}
+
+.dealer-locator .dl-res-note {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border-left: 3px solid var(--red, #c8102e);
+  border-radius: 6px;
+  background: var(--sand, #f4f2ee);
+  color: var(--ink, #121417);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.dealer-locator .dl-res-tel {
+  display: table;
+  margin: 8px 0 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text, #1c1f23);
+  text-decoration: none;
+}
+
+.dealer-locator a.dl-res-tel:hover {
+  color: var(--red, #c8102e);
+}
+
+.dealer-locator .dl-pref {
+  display: flex;
+  width: 100%;
+  min-height: 40px;
+  margin: 16px 0 0;
+  padding: 0 18px;
+  font-size: 13px;
+}
+
+.dealer-locator .dl-pref.is-on,
+.dealer-locator .dl-pref.is-on:hover {
+  border-color: #1e6b3a;
+  background: #1e6b3a;
+}
+
+.dealer-locator .dl-res-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-top: 14px;
+}
+
+.dealer-locator .dl-link-arrow {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--red, #c8102e);
+  text-decoration: none;
+}
+
+.dealer-locator .dl-link-arrow::after {
+  content: "\2192";
+  transition: transform 0.2s;
+}
+
+.dealer-locator .dl-link-arrow:hover::after {
+  transform: translateX(4px);
+}
+
+.dealer-locator .dl-empty {
+  margin: 0;
+  padding: 24px 20px;
+  color: var(--muted, #5f656c);
+}
+
+/* ---------- map ---------- */
+.dealer-locator .dl-map {
+  position: relative;
+  order: -1;
+  height: 320px;
+  background: #e3e8e1;
+}
+
+.dealer-locator .dl-map iframe {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.dealer-locator .dl-map-fallback {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: var(--muted, #5f656c);
+  font-size: 14px;
+  transform: translate(-50%, -50%);
+}
+
+@media (width >= 641px) {
+  .dealer-locator .dl-search {
+    padding: 32px;
+  }
+
+  .dealer-locator .dl-filters {
+    padding: 18px 32px;
+  }
+
+  .dealer-locator .dl-count {
+    padding: 22px 32px 8px;
+  }
+
+  .dealer-locator .dl-results {
+    padding: 8px 20px 24px;
+  }
+
+  .dealer-locator .dl-res {
+    grid-template-columns: 56px 1fr;
+    gap: 16px;
+    padding: 22px;
+  }
+
+  .dealer-locator .dl-tpin {
+    width: 44px;
+    height: 44px;
+  }
+
+  .dealer-locator .dl-tpin .icon img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .dealer-locator .dl-pref {
+    width: max-content;
+  }
+
+  .dealer-locator .dl-empty {
+    padding: 24px 32px;
+  }
+}
+
+@media (width >= 861px) {
+  .dealer-locator {
+    grid-template-columns: 440px 1fr;
+    height: calc(100vh - 120px);
+    min-height: 720px;
+  }
+
+  .dealer-locator .dl-panel {
+    overflow-y: auto;
+  }
+
+  .dealer-locator .dl-map {
+    order: 0;
+    height: auto;
+  }
+}
+
+@media (width >= 1181px) {
+  .dealer-locator {
+    grid-template-columns: 520px 1fr;
+  }
+}

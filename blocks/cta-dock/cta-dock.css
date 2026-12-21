@@ -1,0 +1,82 @@
+body.has-cta-dock {
+  padding-bottom: 118px;
+}
+
+/* a section holding only the dock takes no space in the flow */
+.section.cta-dock-container:has(> .cta-dock-wrapper:only-child) {
+  min-height: 0;
+  padding: 0;
+}
+
+.cta-dock-wrapper:has(> .cta-dock) {
+  margin: 0;
+  padding: 0;
+}
+
+.cta-dock {
+  position: fixed;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  z-index: 120;
+}
+
+.cta-dock nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 6px;
+  border: 1px solid var(--line, #e6e4df);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 96%);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 14%);
+}
+
+.cta-dock nav.cta-dock-odd > a:last-child {
+  grid-column: 1 / -1;
+}
+
+.cta-dock a.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 8px;
+  font-size: 13px;
+  line-height: 1.2;
+  text-align: center;
+  white-space: normal;
+}
+
+@media (width >= 761px) {
+  body.has-cta-dock {
+    padding-bottom: 88px;
+  }
+
+  .cta-dock {
+    right: auto;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .cta-dock nav {
+    display: flex;
+    gap: 8px;
+    padding: 8px;
+  }
+
+  .cta-dock a.button {
+    padding: 0 18px;
+    white-space: nowrap;
+  }
+}
+
+@media print {
+  .cta-dock {
+    display: none;
+  }
+}

@@ -1,0 +1,100 @@
+/* Video — .video tile with red .play button (AGCO Reman .rm-vid) */
+
+.video .video-tile {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #2a2e33 linear-gradient(135deg, #2a2e33, #3a3f45);
+}
+
+.video .video-poster,
+.video .video-tile > picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.video .video-tile img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.video .video-play {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.video .video-play .play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 35%);
+  transform: translate(-50%, -50%);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.video .video-play:hover .play,
+.video .video-play:focus-visible .play {
+  background: var(--red-dark);
+  transform: translate(-50%, -50%) scale(1.07);
+}
+
+.video .video-play:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: -3px;
+}
+
+.video .video-tile video,
+.video .video-tile iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #000;
+  object-fit: cover;
+}
+
+.video .video-caption {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.video .video-caption > * {
+  margin: 0;
+}
+
+@media (width <= 640px) {
+  .video .video-play .play {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .video .video-play .play {
+    transition: none;
+  }
+
+  .video .video-play:hover .play,
+  .video .video-play:focus-visible .play {
+    transform: translate(-50%, -50%);
+  }
+}

@@ -1,0 +1,92 @@
+/* the whole section sticks so the nav stays visible across the page */
+main > .section.anchor-nav-container {
+  position: sticky;
+  top: var(--nav-h, 80px);
+  z-index: 40;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: rgb(255 255 255 / 95%);
+  backdrop-filter: blur(8px);
+}
+
+.anchor-nav .anchor-nav-nav {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+}
+
+.anchor-nav .anchor-nav-label {
+  flex: none;
+  max-width: 220px;
+  margin: 0;
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+@media (width <= 860px) {
+  .anchor-nav .anchor-nav-label {
+    display: none;
+  }
+}
+
+.anchor-nav .anchor-nav-list {
+  display: flex;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px 0;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.anchor-nav .anchor-nav-list::-webkit-scrollbar {
+  display: none;
+}
+
+.anchor-nav .anchor-nav-list > li {
+  flex: none;
+  margin: 0;
+}
+
+.anchor-nav .anchor-nav-link {
+  display: block;
+  padding: 8px 14px;
+  border-radius: 99px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, color 0.2s;
+}
+
+.anchor-nav .anchor-nav-link:hover {
+  background: var(--sand);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.anchor-nav .anchor-nav-link:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.anchor-nav .anchor-nav-link.active {
+  background: var(--red);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anchor-nav .anchor-nav-link {
+    transition: none;
+  }
+}

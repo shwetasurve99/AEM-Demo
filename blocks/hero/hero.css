@@ -1,37 +1,350 @@
+/* full-bleed: the hero spans the viewport, its content is re-constrained */
 .hero-container .hero-wrapper {
-  max-width: unset;
+  max-width: none;
   padding: 0;
 }
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  display: flex;
+  align-items: center;
+  min-height: 560px;
+  overflow: hidden;
+  background: var(--ink);
+  color: #fff;
 }
 
-.hero h1 {
-  max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  color: var(--background-color);
-}
-
-.hero picture {
+.hero .hero-media {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  object-fit: cover;
-  box-sizing: border-box;
+  background: #2a2e33 linear-gradient(135deg, #2a2e33, #3a3f45);
 }
 
-.hero img {
-  object-fit: cover;
+.hero .hero-media picture {
+  display: block;
   width: 100%;
   height: 100%;
 }
 
-@media (width >= 900px) {
+.hero .hero-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero .hero-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(10 11 13 / 80%) 0%, rgb(10 11 13 / 40%) 55%, rgb(10 11 13 / 5%) 100%);
+}
+
+.hero .hero-content {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 96px var(--gutter) 80px;
+}
+
+.hero .hero-inner {
+  max-width: 720px;
+}
+
+.hero .hero-inner > :first-child {
+  margin-top: 0;
+}
+
+.hero .eyebrow {
+  display: block;
+  margin: 0 0 12px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ff8a9b;
+}
+
+.hero h1,
+.hero h2 {
+  margin: 0;
+  color: inherit;
+  font-size: clamp(38px, 5.4vw, 68px);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.hero p {
+  max-width: 58ch;
+  margin: 16px 0 0;
+  font-size: 19px;
+  line-height: 1.55;
+  color: #e7e8ea;
+}
+
+.hero p.eyebrow {
+  margin-top: 0;
+}
+
+/* consecutive button paragraphs sit in one row */
+.hero p.button-wrapper {
+  display: inline-block;
+  max-width: none;
+  margin: 28px 12px 0 0;
+}
+
+.hero:not(.banner) a.button.secondary {
+  border-color: rgb(255 255 255 / 45%);
+  background: transparent;
+  color: #fff;
+}
+
+.hero:not(.banner) a.button.secondary:hover,
+.hero:not(.banner) a.button.secondary:focus-visible {
+  border-color: #fff;
+  background: rgb(255 255 255 / 8%);
+  color: #fff;
+}
+
+/* short */
+.hero.short {
+  min-height: 420px;
+}
+
+/* centered */
+.hero.center .hero-inner {
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero.center p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero.center p.button-wrapper {
+  margin: 28px 6px 0;
+}
+
+/* page hero: no image -> dark ink with red radial glow */
+.hero.hero-no-image {
+  display: block;
+  min-height: 0;
+}
+
+.hero.hero-no-image::before {
+  content: "";
+  position: absolute;
+  right: -140px;
+  top: -160px;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(200 16 46 / 38%), transparent 70%);
+  pointer-events: none;
+}
+
+.hero.hero-no-image .hero-content {
+  padding-top: 88px;
+  padding-bottom: 80px;
+}
+
+.hero.hero-no-image .hero-inner {
+  max-width: none;
+}
+
+.hero.hero-no-image h1,
+.hero.hero-no-image h2 {
+  max-width: 16ch;
+  font-size: clamp(34px, 4.6vw, 58px);
+  line-height: 1.05;
+}
+
+.hero.hero-no-image p {
+  max-width: 72ch;
+  margin-top: 20px;
+  font-size: 18px;
+  line-height: 1.7;
+  color: rgb(255 255 255 / 80%);
+}
+
+.hero.hero-no-image p.eyebrow {
+  margin-top: 0;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #ff8a9b;
+}
+
+.hero.hero-no-image p.button-wrapper {
+  margin-top: 28px;
+}
+
+/* banner: image only, no overlay; optional text below */
+.hero.banner {
+  display: block;
+  min-height: 0;
+  background: transparent;
+  color: var(--text);
+}
+
+.hero.banner .hero-media {
+  position: relative;
+  height: clamp(220px, 31vw, 460px);
+  background: var(--sand);
+}
+
+.hero.banner .hero-media::after {
+  content: none;
+}
+
+.hero.banner .hero-content {
+  padding-top: 48px;
+  padding-bottom: 0;
+}
+
+.hero.banner .hero-inner {
+  max-width: 860px;
+}
+
+.hero.banner .eyebrow {
+  color: var(--red);
+}
+
+.hero.banner h1,
+.hero.banner h2 {
+  font-size: clamp(34px, 4.4vw, 56px);
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.hero.banner p {
+  font-size: 18px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* home: tall, display font */
+.hero.home {
+  min-height: clamp(520px, 78vh, 760px);
+}
+
+.hero.home .hero-media img {
+  object-position: right center;
+}
+
+.hero.home .hero-media::after {
+  background:
+    linear-gradient(90deg, rgb(12 13 15 / 72%) 0%, rgb(12 13 15 / 45%) 38%, rgb(12 13 15 / 0%) 65%);
+}
+
+.hero.home .hero-inner {
+  max-width: 620px;
+}
+
+.hero.home .eyebrow {
+  font-size: 12px;
+  color: #fff;
+  opacity: 0.85;
+}
+
+.hero.home h1,
+.hero.home h2 {
+  margin: 14px 0 18px;
+  font-family: var(--display-font-family);
+  font-size: clamp(64px, 9vw, 128px);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+.hero.home p {
+  max-width: 48ch;
+  font-size: 19px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 88%);
+}
+
+.hero.home p.button-wrapper {
+  margin-top: 20px;
+}
+
+@media (width <= 960px) {
   .hero {
-    padding: 40px 32px;
+    min-height: 500px;
+  }
+
+  .hero .hero-content {
+    padding-bottom: 56px;
+  }
+}
+
+@media (width <= 860px) {
+  .hero:not(.banner, .hero-no-image) {
+    align-items: flex-end;
+    min-height: 420px;
+  }
+
+  .hero:not(.banner, .hero-no-image, .home) .hero-media::after {
+    background: linear-gradient(0deg, rgb(10 11 13 / 85%), rgb(10 11 13 / 30%));
+  }
+
+  .hero:not(.banner, .hero-no-image) .hero-content {
+    padding-top: 72px;
+    padding-bottom: 40px;
+  }
+
+  .hero.short {
+    min-height: 360px;
+  }
+
+  .hero.hero-no-image .hero-content {
+    padding-top: 64px;
+    padding-bottom: 56px;
+  }
+}
+
+@media (width <= 640px) {
+  .hero p {
+    font-size: 17px;
+  }
+
+  .hero p.button-wrapper {
+    display: block;
+    margin-right: 0;
+  }
+
+  .hero p.button-wrapper + p.button-wrapper {
+    margin-top: 12px;
+  }
+
+  .hero p.button-wrapper a.button {
+    box-sizing: border-box;
+    width: 100%;
+  }
+
+  .hero.home {
+    min-height: 560px;
+  }
+
+  .hero.home .hero-media img {
+    object-position: 72% center;
+  }
+
+  .hero.home .hero-media::after {
+    background: linear-gradient(180deg, rgb(12 13 15 / 15%) 0%, rgb(12 13 15 / 75%) 100%);
+  }
+
+  .hero.home .hero-content {
+    padding-bottom: 48px;
+  }
+
+  .hero.home p {
+    font-size: 16px;
   }
 }

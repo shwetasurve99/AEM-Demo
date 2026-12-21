@@ -3,6 +3,7 @@ import {
   loadFooter,
   decorateIcons,
   decorateSections,
+  decorateBlock,
   decorateBlocks,
   decorateTemplateAndTheme,
   waitForFirstImage,
@@ -10,6 +11,8 @@ import {
   loadSections,
   loadCSS,
   buildBlock,
+  readBlockConfig,
+  toClassName,
 } from './aem.js';
 
 if (window.trustedTypes && window.trustedTypes.createPolicy) {
@@ -74,6 +77,25 @@ function buildWidgetAutoBlocks(main) {
 }
 
 /**
+ * Turns a paragraph holding only a link to an .mp4 file into a video block.
+ * A picture in the paragraph immediately before it becomes the poster.
+ * @param {Element} main The container element
+ */
+function buildVideoAutoBlocks(main) {
+  main.querySelectorAll('a[href$=".mp4"]').forEach((link) => {
+    if (link.closest('.video')) return;
+    const p = link.closest('p');
+    if (!p || p.textContent.trim() !== link.textContent.trim()) return;
+    const prev = p.previousElementSibling;
+    const picture = prev && prev.querySelector(':scope > picture') && prev.textContent.trim() === ''
+      ? prev.querySelector('picture') : null;
+    const block = buildBlock('video', [[link.cloneNode(true)], [picture || '']]);
+    if (picture) prev.remove();
+    p.replaceWith(block);
+  });
+}
+
+/**
  * Builds all synthetic blocks in a container element.
  * @param {Element} main The container element
  */
@@ -97,6 +119,7 @@ function buildAutoBlocks(main) {
       });
     }
     buildWidgetAutoBlocks(main);
+    buildVideoAutoBlocks(main);
   } catch (error) {
     // eslint-disable-next-line no-console
     console.error('Auto Blocking failed', error);
@@ -148,11 +171,82 @@ function decorateButtons(main) {
  */
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  // normalise bare images (some renderers omit <picture>) so blocks see one shape
+  main.querySelectorAll('img').forEach((img) => {
+    if (img.closest('picture')) return;
+    const picture = document.createElement('picture');
+    img.replaceWith(picture);
+    picture.append(img);
+  });
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  // eslint-disable-next-line no-use-before-define
+  decorateSectionMetadata(main);
+  // eslint-disable-next-line no-use-before-define
+  decorateEyebrows(main);
   decorateBlocks(main);
+  // auto-blocks built inside an authored block's cell (e.g. video in columns)
+  main.querySelectorAll('.block div.video:not(.block)').forEach(decorateBlock);
   decorateButtons(main);
+}
+
+/**
+ * Applies section-metadata blocks: `style` → section classes, `id` → section id,
+ * anything else → data attributes. Removes the metadata block afterwards.
+ * @param {Element} main The main element
+ */
+function decorateSectionMetadata(main) {
+  main.querySelectorAll(':scope > .section > div > .section-metadata, :scope > .section > .section-metadata').forEach((meta) => {
+    const section = meta.closest('.section');
+    const config = readBlockConfig(meta);
+    Object.entries(config).forEach(([key, value]) => {
+      const val = Array.isArray(value) ? value.join(',') : String(value);
+      if (key === 'style') {
+        val.split(',').map((s) => toClassName(s.trim())).filter(Boolean)
+          .forEach((cls) => section.classList.add(cls));
+      } else if (key === 'id') {
+        section.id = toClassName(val);
+      } else {
+        section.dataset[key.replace(/-([a-z])/g, (g) => g[1].toUpperCase())] = val;
+      }
+    });
+    const wrapper = meta.parentElement;
+    meta.remove();
+    if (wrapper !== section && !wrapper.children.length) wrapper.remove();
+  });
+}
+
+/**
+ * Marks short lead-in paragraphs placed directly before a heading as eyebrows.
+ * @param {Element} main The main element
+ */
+function decorateEyebrows(main) {
+  main.querySelectorAll('p:first-child').forEach((p) => {
+    const next = p.nextElementSibling;
+    const text = p.textContent.trim();
+    if (!next || !/^H[1-3]$/.test(next.tagName)) return;
+    if (!text || text.length >= 60 || p.querySelector('a, picture, img')) return;
+    p.classList.add('eyebrow');
+  });
+}
+
+/**
+ * Opens links to /modals/... in a dialog.
+ */
+function setupModalLinks() {
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href*="/modals/"]');
+    if (!link) return;
+    try {
+      const url = new URL(link.href, window.location);
+      if (url.origin !== window.location.origin || !url.pathname.startsWith('/modals/')) return;
+    } catch {
+      return;
+    }
+    e.preventDefault();
+    import('../blocks/modal/modal.js').then((m) => m.openModal(link.href));
+  });
 }
 
 /**
@@ -184,6 +278,7 @@ async function loadEager(doc) {
  * @param {Element} doc The container element
  */
 async function loadLazy(doc) {
+  setupModalLinks();
   loadHeader(doc.querySelector('body > header'));
 
   const main = doc.querySelector('main');
