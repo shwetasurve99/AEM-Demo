@@ -300,6 +300,7 @@
 }
 
 .dealer-locator .dl-res {
+  position: relative;
   display: grid;
   grid-template-columns: 44px 1fr;
   gap: 12px;

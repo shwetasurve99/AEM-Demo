@@ -1,4 +1,4 @@
-body.has-cta-dock {
+body.has-cta-dock > footer {
   padding-bottom: 118px;
 }
 
@@ -52,7 +52,7 @@ body.has-cta-dock {
 }
 
 @media (width >= 761px) {
-  body.has-cta-dock {
+  body.has-cta-dock > footer {
     padding-bottom: 88px;
   }
 
