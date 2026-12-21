@@ -1,0 +1,225 @@
+/* variant rules intentionally follow base rules; specificity order is by design */
+/* stylelint-disable no-descending-specificity */
+
+.steps .steps-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps .steps-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0;
+  padding: 28px;
+  border: 1px solid var(--line);
+  border-radius: var(--r);
+  background: #fff;
+}
+
+.steps .steps-number {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--red);
+}
+
+.steps .steps-body > :first-child {
+  margin-top: 0;
+}
+
+.steps h3,
+.steps h4 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.steps .steps-body p {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.steps .steps-body p:first-child {
+  color: var(--text);
+}
+
+.steps .steps-body a:not(.button) {
+  color: var(--red);
+  font-weight: 600;
+}
+
+/* steps with a picture (Build My MF) */
+.steps .steps-item-has-media {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 16px;
+}
+
+.steps .steps-item-has-media .steps-number {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  letter-spacing: 0;
+}
+
+.steps .steps-media {
+  overflow: hidden;
+  aspect-ratio: 460 / 300;
+  background: #f7f7f7;
+}
+
+.steps .steps-media picture {
+  display: block;
+}
+
+.steps .steps-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.steps .steps-item-has-media .steps-body {
+  flex: 1;
+  padding: 20px 22px 24px;
+  border-top: 3px solid var(--red);
+}
+
+.steps .steps-item-has-media .steps-body p {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+/* on dark sections */
+.section.dark .steps .steps-item {
+  border-color: #2b2f35;
+  background: var(--ink-2);
+}
+
+.section.dark .steps h3,
+.section.dark .steps h4,
+.section.dark .steps .steps-body p:first-child {
+  color: #fff;
+}
+
+.section.dark .steps .steps-body p {
+  color: #aeb3b9;
+}
+
+@media (width > 640px) {
+  .steps .steps-list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (width > 960px) {
+  .steps .steps-list {
+    grid-template-columns: repeat(var(--steps-cols, 3), 1fr);
+    gap: 28px;
+  }
+}
+
+/* vertical: stacked list, round badges, red connector */
+.steps.vertical .steps-list {
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+.steps.vertical .steps-item {
+  flex-direction: row;
+  gap: 18px;
+  padding: 22px 24px;
+  border-radius: 14px;
+}
+
+.steps.vertical .steps-item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 44px;
+  bottom: -15px;
+  width: 2px;
+  height: 14px;
+  background: var(--red);
+}
+
+.steps.vertical .steps-number {
+  position: static;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  margin: 0;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 0;
+}
+
+.steps.vertical .steps-media {
+  flex: 0 0 120px;
+  border-radius: 10px;
+}
+
+.steps.vertical .steps-body {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.steps.vertical h3,
+.steps.vertical h4 {
+  font-size: 18px;
+}
+
+.steps.vertical .steps-body p {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.steps.vertical .steps-body p:first-child {
+  margin-top: 8px;
+}
+
+.steps.vertical .steps-body strong {
+  color: var(--ink);
+}
+
+@media (width > 640px) {
+  .steps.vertical .steps-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (width > 960px) {
+  .steps.vertical .steps-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}

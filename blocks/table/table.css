@@ -1,0 +1,241 @@
+/* stylelint-disable no-descending-specificity */
+
+/* Table — .gc-table / .rm-table / .ap-table / table.cmp */
+
+.table .table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.table .table-wrap:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.table table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.table th,
+.table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table td {
+  color: var(--muted);
+}
+
+.table td + td,
+.table th + td {
+  border-left: 1px solid var(--line);
+}
+
+.table thead th {
+  background: var(--ink);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: bottom;
+}
+
+.table thead th.table-corner {
+  background: var(--ink-2);
+}
+
+.table tbody th {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.table tr:last-child th,
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.table .table-center {
+  text-align: center;
+}
+
+.table td p,
+.table th p {
+  margin: 0;
+}
+
+.table td p + p,
+.table td ul,
+.table td ol {
+  margin-top: 8px;
+}
+
+.table td ul,
+.table td ol {
+  margin-bottom: 0;
+  padding-left: 18px;
+}
+
+/* yes / no icons (.rm-yes / .rm-no) */
+.table .table-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  line-height: 0;
+}
+
+.table .table-yes {
+  background: var(--red);
+  color: #fff;
+}
+
+.table .table-no {
+  background: var(--sand);
+  color: #9aa0a6;
+}
+
+.table .table-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* variant: striped */
+.table.striped tbody tr:nth-child(even) {
+  background: var(--sand-2);
+}
+
+/* variant: highlight-last (.rm-hl) */
+.table.highlight-last thead th.table-highlight {
+  background: var(--red);
+}
+
+.table.highlight-last td.table-highlight {
+  background: #fff7f8;
+  color: var(--red);
+  font-weight: 700;
+}
+
+@media (width >= 861px) {
+  .table th,
+  .table td {
+    padding: 18px 20px;
+    font-size: 15px;
+  }
+
+  .table thead th {
+    font-size: 14px;
+  }
+}
+
+/* variant: plans (.gc-table + mobile .gc-cards) */
+.table.plans table {
+  min-width: 0;
+  table-layout: fixed;
+}
+
+.table.plans th,
+.table.plans td {
+  padding: 22px 24px;
+  vertical-align: top;
+  font-size: 15px;
+}
+
+.table.plans thead th {
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.table.plans thead th span {
+  display: inline-block;
+  padding-left: 12px;
+  border-left: 3px solid var(--red);
+}
+
+.table.plans thead th:first-child {
+  width: 200px;
+  background: var(--ink-2);
+}
+
+.table.plans tbody th {
+  background: var(--sand-2);
+  font-size: 14px;
+}
+
+.table.plans .table-wrap {
+  display: none;
+}
+
+.table .table-cards {
+  display: grid;
+  gap: 18px;
+}
+
+.table .table-card {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+}
+
+.table .table-card-title {
+  margin: 0;
+  padding: 18px 20px;
+  background: var(--ink);
+  color: #fff;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+}
+
+.table .table-card-row {
+  padding: 16px 20px;
+  border-top: 1px solid var(--line);
+}
+
+.table .table-card-label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+
+.table .table-card-value,
+.table .table-card-value li {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.table .table-card-value p {
+  margin: 0;
+}
+
+.table .table-card-value ul,
+.table .table-card-value ol {
+  margin: 0;
+  padding-left: 18px;
+}
+
+@media (width >= 861px) {
+  .table.plans .table-wrap {
+    display: block;
+  }
+
+  .table .table-cards {
+    display: none;
+  }
+}

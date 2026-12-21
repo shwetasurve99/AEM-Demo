@@ -1,0 +1,75 @@
+/* Accordion — .faq details */
+
+.accordion .accordion-item {
+  border-bottom: 1px solid var(--line);
+}
+
+.accordion .accordion-item-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  list-style: none;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.accordion .accordion-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion .accordion-item-label::after {
+  content: "+";
+  flex: none;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--red);
+  transition: transform 0.2s;
+}
+
+.accordion .accordion-item[open] > .accordion-item-label::after {
+  transform: rotate(45deg);
+}
+
+.accordion .accordion-item-label:hover {
+  color: var(--red);
+}
+
+.accordion .accordion-item-label:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+.accordion .accordion-item-body {
+  max-width: 75ch;
+  padding: 0 0 22px;
+  color: var(--muted);
+}
+
+.accordion .accordion-item-body > :first-child {
+  margin-top: 0;
+}
+
+.accordion .accordion-item-body > :last-child {
+  margin-bottom: 0;
+}
+
+.section.dark .accordion .accordion-item,
+.section.form-dark .accordion .accordion-item {
+  border-color: rgb(255 255 255 / 12%);
+}
+
+.section.dark .accordion .accordion-item-body,
+.section.form-dark .accordion .accordion-item-body {
+  color: rgb(255 255 255 / 75%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion .accordion-item-label::after {
+    transition: none;
+  }
+}

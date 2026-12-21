@@ -1,89 +1,137 @@
 import { getMetadata } from '../../scripts/aem.js';
 import { loadFragment } from '../fragment/fragment.js';
 
-// media query match that indicates mobile/tablet width
-const isDesktop = window.matchMedia('(min-width: 900px)');
+const isDesktop = window.matchMedia('(width >= 961px)');
 
-/**
- * Closes the open nav dropdown (desktop) or the nav menu (mobile) on Escape
- * @param {KeyboardEvent} e keydown event
- */
-function closeOnEscape(e) {
-  if (e.code === 'Escape') {
-    const nav = document.getElementById('nav');
-    const navSections = nav.querySelector('.nav-sections');
-    if (!navSections) return;
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleAllNavSections(navSections);
-      navSectionExpanded.focus();
-    } else if (!isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleMenu(nav, navSections);
-      nav.querySelector('button').focus();
+function closeAllDropdowns(nav, except) {
+  nav.querySelectorAll('.nav-drop[aria-expanded="true"]').forEach((drop) => {
+    if (drop !== except) {
+      drop.setAttribute('aria-expanded', 'false');
+      const btn = drop.querySelector(':scope > .nav-drop-toggle');
+      if (btn) btn.setAttribute('aria-expanded', 'false');
     }
-  }
-}
-
-/**
- * Closes the open nav dropdown (desktop) or the nav menu (mobile) when focus leaves the nav
- * @param {FocusEvent} e focusout event
- */
-function closeOnFocusLost(e) {
-  const nav = e.currentTarget;
-  if (!nav.contains(e.relatedTarget)) {
-    const navSections = nav.querySelector('.nav-sections');
-    if (!navSections) return;
-    const navSectionExpanded = navSections.querySelector('[aria-expanded="true"]');
-    if (navSectionExpanded && isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleAllNavSections(navSections, false);
-    } else if (!isDesktop.matches) {
-      // eslint-disable-next-line no-use-before-define
-      toggleMenu(nav, navSections, false);
-    }
-  }
-}
-
-/**
- * Toggles all nav sections
- * @param {Element} sections The container element
- * @param {Boolean|string} expanded Whether the element should be expanded or collapsed
- */
-function toggleAllNavSections(sections, expanded = false) {
-  if (!sections) return;
-  sections.querySelectorAll('.nav-drop > button').forEach((button) => {
-    button.setAttribute('aria-expanded', expanded);
   });
 }
 
-/**
- * Toggles the entire nav
- * @param {Element} nav The container element
- * @param {Element} navSections The nav sections within the container element
- * @param {*} forceExpanded Optional param to force nav expand behavior when not null
- */
-function toggleMenu(nav, navSections, forceExpanded = null) {
-  const expanded = forceExpanded !== null ? !forceExpanded : nav.getAttribute('aria-expanded') === 'true';
+function toggleMenu(nav, force) {
+  const expanded = force !== undefined ? !force : nav.getAttribute('aria-expanded') === 'true';
+  nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+  document.body.classList.toggle('nav-open', !expanded && !isDesktop.matches);
   const button = nav.querySelector('.nav-hamburger button');
-  document.body.style.overflowY = (expanded || isDesktop.matches) ? '' : 'hidden';
-  // the desktop nav is always expanded, so aria-expanded only applies to the mobile menu
-  if (isDesktop.matches) nav.removeAttribute('aria-expanded');
-  else nav.setAttribute('aria-expanded', expanded ? 'false' : 'true');
-  toggleAllNavSections(navSections, expanded || isDesktop.matches ? 'false' : 'true');
-  button.setAttribute('aria-label', expanded ? 'Open navigation' : 'Close navigation');
+  if (button) button.setAttribute('aria-label', expanded ? 'Open menu' : 'Close menu');
+  if (expanded) closeAllDropdowns(nav);
+}
 
-  // enable menu collapse on escape keypress
-  if (!expanded || isDesktop.matches) {
-    // collapse menu on escape press
-    window.addEventListener('keydown', closeOnEscape);
-    // collapse menu on focus lost
-    nav.addEventListener('focusout', closeOnFocusLost);
-  } else {
-    window.removeEventListener('keydown', closeOnEscape);
-    nav.removeEventListener('focusout', closeOnFocusLost);
+function samePath(href) {
+  if (!href || href.endsWith('#') || /#./.test(href)) return false;
+  try {
+    const url = new URL(href, window.location);
+    const strip = (p) => p.replace(/\/$/, '') || '/';
+    return url.origin === window.location.origin
+      && strip(url.pathname) === strip(window.location.pathname);
+  } catch {
+    return false;
   }
+}
+
+/**
+ * Builds the top-level menu: each li gets a link (or label) and an optional dropdown.
+ */
+function decorateSections(navSections, nav) {
+  const list = navSections.querySelector('ul');
+  if (!list) return;
+  list.classList.add('nav-menu');
+  [...list.children].forEach((li, idx) => {
+    const sub = li.querySelector(':scope > ul');
+    const topLink = li.querySelector(':scope > a, :scope > p > a, :scope > strong > a');
+    let label = topLink ? topLink.textContent.trim() : '';
+    if (!label) {
+      const clone = li.cloneNode(true);
+      clone.querySelectorAll('ul').forEach((u) => u.remove());
+      label = clone.textContent.trim();
+    }
+    if (topLink) topLink.classList.add('nav-link');
+
+    if (!sub) {
+      if (topLink && samePath(topLink.getAttribute('href'))) topLink.classList.add('active');
+      return;
+    }
+
+    li.classList.add('nav-drop');
+    li.setAttribute('aria-expanded', 'false');
+    sub.classList.add('nav-dropdown');
+    const subId = `nav-dropdown-${idx}`;
+    sub.id = subId;
+
+    // rebuild the top row: link (desktop) + toggle button
+    [...li.childNodes].forEach((n) => { if (n !== sub) n.remove(); });
+    const row = document.createElement('div');
+    row.className = 'nav-drop-row';
+    if (topLink) {
+      row.append(topLink);
+    } else {
+      const span = document.createElement('span');
+      span.className = 'nav-link';
+      span.textContent = label;
+      row.append(span);
+    }
+    const toggle = document.createElement('button');
+    toggle.type = 'button';
+    toggle.className = 'nav-drop-toggle';
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-controls', subId);
+    toggle.setAttribute('aria-label', `${label} menu`);
+    row.append(toggle);
+    li.prepend(row);
+
+    sub.querySelectorAll('a').forEach((a) => {
+      if (samePath(a.getAttribute('href'))) {
+        a.setAttribute('aria-current', 'page');
+        const top = row.querySelector('.nav-link');
+        if (top) top.classList.add('active');
+      }
+      if (a.hostname && a.hostname !== window.location.hostname) {
+        a.classList.add('external');
+        a.target = '_blank';
+        a.rel = 'noopener';
+      }
+    });
+
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = li.getAttribute('aria-expanded') === 'true';
+      closeAllDropdowns(nav, li);
+      li.setAttribute('aria-expanded', open ? 'false' : 'true');
+      toggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+    });
+
+    li.addEventListener('mouseenter', () => {
+      if (!isDesktop.matches) return;
+      closeAllDropdowns(nav, li);
+      li.setAttribute('aria-expanded', 'true');
+      toggle.setAttribute('aria-expanded', 'true');
+    });
+    li.addEventListener('mouseleave', () => {
+      if (!isDesktop.matches) return;
+      li.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
+}
+
+function decorateTools(navTools) {
+  navTools.querySelectorAll('a').forEach((a) => {
+    const strong = a.closest('strong');
+    if (strong) {
+      a.classList.add('button', 'primary');
+      strong.replaceWith(a);
+    }
+    if (a.querySelector('.icon') && !a.textContent.trim()) {
+      const name = [...a.querySelector('.icon').classList].find((c) => c.startsWith('icon-'));
+      a.classList.add('nav-icon-link');
+      a.setAttribute('aria-label', (name || 'icon-link').replace('icon-', ''));
+    }
+  });
 }
 
 /**
@@ -91,70 +139,90 @@ function toggleMenu(nav, navSections, forceExpanded = null) {
  * @param {Element} block The header block element
  */
 export default async function decorate(block) {
-  // load nav as fragment
   const navMeta = getMetadata('nav');
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
   const fragment = await loadFragment(navPath);
 
-  // decorate nav DOM
   block.textContent = '';
+  if (!fragment) return;
+
+  const sections = [...fragment.children];
+  const names = sections.length >= 4
+    ? ['utility', 'brand', 'sections', 'tools']
+    : ['brand', 'sections', 'tools'];
+
   const nav = document.createElement('nav');
   nav.id = 'nav';
-  while (fragment.firstElementChild) nav.append(fragment.firstElementChild);
+  nav.setAttribute('aria-label', 'Main');
+  nav.setAttribute('aria-expanded', 'false');
 
-  const classes = ['brand', 'sections', 'tools'];
-  classes.forEach((c, i) => {
-    const section = nav.children[i];
-    if (section) section.classList.add(`nav-${c}`);
+  let utility = null;
+  sections.forEach((section, i) => {
+    const name = names[i];
+    if (!name) return;
+    section.classList.add(`nav-${name}`);
+    if (name === 'utility') {
+      utility = section;
+    } else {
+      nav.append(section);
+    }
   });
 
   const navBrand = nav.querySelector('.nav-brand');
-  const brandLink = navBrand.querySelector('.button');
-  if (brandLink) {
-    brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
+  if (navBrand) {
+    const brandLink = navBrand.querySelector('a');
+    if (brandLink) {
+      brandLink.className = 'nav-logo';
+      brandLink.closest('.button-wrapper')?.classList.remove('button-wrapper');
+      if (!brandLink.getAttribute('aria-label')) brandLink.setAttribute('aria-label', 'Massey Ferguson home');
+    }
   }
 
   const navSections = nav.querySelector('.nav-sections');
-  if (navSections) {
-    navSections.querySelectorAll(':scope .default-content-wrapper > ul > li').forEach((navSection) => {
-      const subList = navSection.querySelector(':scope > ul');
-      if (!subList) return;
-      navSection.classList.add('nav-drop');
-      // wrap the dropdown label in a button so it is announced as expandable
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.setAttribute('aria-expanded', false);
-      [...navSection.childNodes].forEach((node) => {
-        if (node !== subList) button.append(node);
-      });
-      navSection.prepend(button);
-      button.addEventListener('click', () => {
-        const expanded = button.getAttribute('aria-expanded') === 'true';
-        if (isDesktop.matches) {
-          button.focus();
-          toggleAllNavSections(navSections);
-        }
-        button.setAttribute('aria-expanded', !expanded);
-      });
-    });
-  }
+  if (navSections) decorateSections(navSections, nav);
+
+  const navTools = nav.querySelector('.nav-tools');
+  if (navTools) decorateTools(navTools);
 
   // hamburger for mobile
   const hamburger = document.createElement('div');
   hamburger.classList.add('nav-hamburger');
-  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open navigation">
+  hamburger.innerHTML = `<button type="button" aria-controls="nav" aria-label="Open menu">
       <span class="nav-hamburger-icon"></span>
     </button>`;
-  hamburger.addEventListener('click', () => toggleMenu(nav, navSections));
-  nav.prepend(hamburger);
-  nav.setAttribute('aria-expanded', 'false');
-  // prevent mobile nav behavior on window resize
-  toggleMenu(nav, navSections, isDesktop.matches);
-  isDesktop.addEventListener('change', () => toggleMenu(nav, navSections, isDesktop.matches));
+  hamburger.querySelector('button').addEventListener('click', () => toggleMenu(nav));
+  nav.append(hamburger);
 
-  const navWrapper = document.createElement('div');
-  navWrapper.className = 'nav-wrapper';
-  navWrapper.append(nav);
-  block.append(navWrapper);
+  // mobile drawer copy of the primary CTA
+  const cta = navTools && navTools.querySelector('a.button');
+  if (cta && navSections) {
+    const drawerCta = cta.cloneNode(true);
+    drawerCta.classList.add('nav-drawer-cta');
+    navSections.append(drawerCta);
+  }
+
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target)) closeAllDropdowns(nav);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = nav.querySelector('.nav-drop[aria-expanded="true"]');
+    if (open) {
+      closeAllDropdowns(nav);
+      open.querySelector('.nav-drop-toggle')?.focus();
+    } else if (!isDesktop.matches && nav.getAttribute('aria-expanded') === 'true') {
+      toggleMenu(nav, false);
+      hamburger.querySelector('button').focus();
+    }
+  });
+  isDesktop.addEventListener('change', () => {
+    toggleMenu(nav, false);
+    closeAllDropdowns(nav);
+  });
+
+  const wrapper = document.createElement('div');
+  wrapper.className = 'nav-wrapper';
+  wrapper.append(nav);
+  if (utility) block.append(utility);
+  block.append(wrapper);
 }
